@@ -1,0 +1,151 @@
+local Players=game:GetService("Players") local RunService=game:GetService("RunService") local UserInputService=game:GetService("UserInputService") local TeleportService=game:GetService("TeleportService") local HttpService=game:GetService("HttpService") local Lighting=game:GetService("Lighting") local CoreGui=game:GetService("CoreGui") local Workspace=game:GetService("Workspace") local StarterGui=game:GetService("StarterGui")
+local player=Players.LocalPlayer local VALID_KEY="1111W" local KEY_LINK="https://link-lay-key-cua-ban.com"
+if CoreGui:FindFirstChild("AnhZaiDepTraiOmegaGUI") then CoreGui.AnhZaiDepTraiOmegaGUI:Destroy() end
+local ScreenGui=Instance.new("ScreenGui",CoreGui) ScreenGui.Name="AnhZaiDepTraiOmegaGUI" ScreenGui.ResetOnSpawn=false
+local function addStroke(p,c,t) local s=Instance.new("UIStroke",p) s.Color=c s.Thickness=t or 1.5 s.ApplyStrokeMode=Enum.ApplyStrokeMode.Border end
+local KeyFrame=Instance.new("Frame",ScreenGui) KeyFrame.Size=UDim2.new(0,320,0,210) KeyFrame.Position=UDim2.new(0.5,-160,0.5,-105) KeyFrame.BackgroundColor3=Color3.fromRGB(18,18,24) KeyFrame.Active=true KeyFrame.Draggable=true Instance.new("UICorner",KeyFrame).CornerRadius=UDim.new(0,14) addStroke(KeyFrame,Color3.fromRGB(0,170,255),2)
+local KeyHeader=Instance.new("Frame",KeyFrame) KeyHeader.Size=UDim2.new(1,0,0,46) KeyHeader.BackgroundColor3=Color3.fromRGB(28,28,38) Instance.new("UICorner",KeyHeader).CornerRadius=UDim.new(0,14)
+local KeyTitle=Instance.new("TextLabel",KeyHeader) KeyTitle.Size=UDim2.new(1,0,1,0) KeyTitle.BackgroundTransparency=1 KeyTitle.Text="👑 ANH ZAI ĐẸP TRAI | KEY SYSTEM" KeyTitle.TextColor3=Color3.fromRGB(255,215,0) KeyTitle.Font=Enum.Font.GothamBold KeyTitle.TextSize=14
+local KeyStatus=Instance.new("TextLabel",KeyFrame) KeyStatus.Size=UDim2.new(0.9,0,0,22) KeyStatus.Position=UDim2.new(0.05,0,0.25,0) KeyStatus.BackgroundTransparency=1 KeyStatus.Text="Nhập Key để mở khóa Hub" KeyStatus.TextColor3=Color3.fromRGB(180,180,195) KeyStatus.Font=Enum.Font.Gotham KeyStatus.TextSize=12
+local KeyInput=Instance.new("TextBox",KeyFrame) KeyInput.Size=UDim2.new(0.88,0,0,40) KeyInput.Position=UDim2.new(0.06,0,0.4,0) KeyInput.BackgroundColor3=Color3.fromRGB(32,32,42) KeyInput.PlaceholderText="Nhập Key (1111W)..." KeyInput.Text="" KeyInput.TextColor3=Color3.fromRGB(255,255,255) KeyInput.Font=Enum.Font.GothamSemibold KeyInput.TextSize=14 Instance.new("UICorner",KeyInput).CornerRadius=UDim.new(0,8)
+local CopyKeyBtn=Instance.new("TextButton",KeyFrame) CopyKeyBtn.Size=UDim2.new(0.42,0,0,38) CopyKeyBtn.Position=UDim2.new(0.06,0,0.68,0) CopyKeyBtn.BackgroundColor3=Color3.fromRGB(45,45,60) CopyKeyBtn.Text="📋 Lấy Key" CopyKeyBtn.TextColor3=Color3.fromRGB(255,255,255) CopyKeyBtn.Font=Enum.Font.GothamBold CopyKeyBtn.TextSize=13 Instance.new("UICorner",CopyKeyBtn).CornerRadius=UDim.new(0,8)
+local SubmitBtn=Instance.new("TextButton",KeyFrame) SubmitBtn.Size=UDim2.new(0.42,0,0,38) SubmitBtn.Position=UDim2.new(0.52,0,0.68,0) SubmitBtn.BackgroundColor3=Color3.fromRGB(0,150,255) SubmitBtn.Text="🔓 Xác Nhận" SubmitBtn.TextColor3=Color3.fromRGB(255,255,255) SubmitBtn.Font=Enum.Font.GothamBold SubmitBtn.TextSize=13 Instance.new("UICorner",SubmitBtn).CornerRadius=UDim.new(0,8)
+CopyKeyBtn.MouseButton1Click:Connect(function() if setclipboard then setclipboard(KEY_LINK) KeyStatus.Text="✅ Đã copy link!" end end)
+local MainFrame=Instance.new("Frame",ScreenGui) MainFrame.Size=UDim2.new(0,480,0,350) MainFrame.Position=UDim2.new(0.5,-240,0.5,-175) MainFrame.BackgroundColor3=Color3.fromRGB(18,18,24) MainFrame.Active=true MainFrame.Draggable=true MainFrame.Visible=false Instance.new("UICorner",MainFrame).CornerRadius=UDim.new(0,14) addStroke(MainFrame,Color3.fromRGB(255,200,0),1.8)
+local TopBar=Instance.new("Frame",MainFrame) TopBar.Size=UDim2.new(1,0,0,42) TopBar.BackgroundColor3=Color3.fromRGB(28,28,38) Instance.new("UICorner",TopBar).CornerRadius=UDim.new(0,14)
+local TitleLabel=Instance.new("TextLabel",TopBar) TitleLabel.Size=UDim2.new(0.78,0,1,0) TitleLabel.Position=UDim2.new(0.04,0,0,0) TitleLabel.BackgroundTransparency=1 TitleLabel.Text="😎 ANH ZAI ĐẸP TRAI HUB | VIP" TitleLabel.TextColor3=Color3.fromRGB(255,215,0) TitleLabel.Font=Enum.Font.GothamBold TitleLabel.TextSize=14 TitleLabel.TextXAlignment=Enum.TextXAlignment.Left
+local MinBtn=Instance.new("TextButton",TopBar) MinBtn.Size=UDim2.new(0,30,0,30) MinBtn.Position=UDim2.new(1,-38,0,6) MinBtn.BackgroundColor3=Color3.fromRGB(50,50,68) MinBtn.Text="-" MinBtn.TextColor3=Color3.fromRGB(255,255,255) MinBtn.Font=Enum.Font.GothamBold MinBtn.TextSize=18 Instance.new("UICorner",MinBtn).CornerRadius=UDim.new(0,8)
+local TabBar=Instance.new("ScrollingFrame",MainFrame) TabBar.Size=UDim2.new(0,125,1,-50) TabBar.Position=UDim2.new(0,8,0,46) TabBar.BackgroundColor3=Color3.fromRGB(24,24,32) TabBar.ScrollBarThickness=2 TabBar.AutomaticCanvasSize=Enum.AutomaticSize.Y TabBar.CanvasSize=UDim2.new(0,0,0,0) Instance.new("UICorner",TabBar).CornerRadius=UDim.new(0,10)
+local TabList=Instance.new("UIListLayout",TabBar) TabList.Padding=UDim.new(0,5) TabList.HorizontalAlignment=Enum.HorizontalAlignment.Center
+local ContentHolder=Instance.new("Frame",MainFrame) ContentHolder.Size=UDim2.new(1,-145,1,-50) ContentHolder.Position=UDim2.new(0,138,0,46) ContentHolder.BackgroundColor3=Color3.fromRGB(24,24,32) Instance.new("UICorner",ContentHolder).CornerRadius=UDim.new(0,10)
+local tabs,tabButtons={},{}
+local function createTab(name,icon)
+	local tabBtn=Instance.new("TextButton",TabBar) tabBtn.Size=UDim2.new(0.9,0,0,34) tabBtn.BackgroundColor3=Color3.fromRGB(35,35,48) tabBtn.Text=icon.." "..name tabBtn.TextColor3=Color3.fromRGB(200,200,215) tabBtn.Font=Enum.Font.GothamSemibold tabBtn.TextSize=11 Instance.new("UICorner",tabBtn).CornerRadius=UDim.new(0,8)
+	local page=Instance.new("ScrollingFrame",ContentHolder) page.Size=UDim2.new(1,-10,1,-10) page.Position=UDim2.new(0,5,0,5) page.BackgroundTransparency=1 page.ScrollBarThickness=4 page.AutomaticCanvasSize=Enum.AutomaticSize.Y page.CanvasSize=UDim2.new(0,0,0,0) page.Visible=false
+	local layout=Instance.new("UIListLayout",page) layout.Padding=UDim.new(0,6) layout.HorizontalAlignment=Enum.HorizontalAlignment.Center
+	tabBtn.MouseButton1Click:Connect(function() for _,p in pairs(tabs) do p.Visible=false end for _,b in pairs(tabButtons) do b.BackgroundColor3=Color3.fromRGB(35,35,48) b.TextColor3=Color3.fromRGB(200,200,215) end page.Visible=true tabBtn.BackgroundColor3=Color3.fromRGB(0,140,255) tabBtn.TextColor3=Color3.fromRGB(255,255,255) end)
+	table.insert(tabs,page) table.insert(tabButtons,tabBtn) return page,tabBtn
+end
+local function addToggle(parent,text,cb)
+	local btn=Instance.new("TextButton",parent) btn.Size=UDim2.new(0.95,0,0,32) btn.BackgroundColor3=Color3.fromRGB(40,40,52) btn.Text="  "..text.." [TẮT]" btn.TextColor3=Color3.fromRGB(255,100,100) btn.Font=Enum.Font.GothamSemibold btn.TextSize=11 btn.TextXAlignment=Enum.TextXAlignment.Left Instance.new("UICorner",btn).CornerRadius=UDim.new(0,7)
+	local state=false btn.MouseButton1Click:Connect(function() state=not state btn.Text="  "..text..(state and " [BẬT]" or " [TẮT]") btn.TextColor3=state and Color3.fromRGB(80,255,120) or Color3.fromRGB(255,100,100) btn.BackgroundColor3=state and Color3.fromRGB(35,65,45) or Color3.fromRGB(40,40,52) cb(state) end)
+end
+local function addButton(parent,text,cb)
+	local btn=Instance.new("TextButton",parent) btn.Size=UDim2.new(0.95,0,0,32) btn.BackgroundColor3=Color3.fromRGB(0,130,230) btn.Text=text btn.TextColor3=Color3.fromRGB(255,255,255) btn.Font=Enum.Font.GothamBold btn.TextSize=11 Instance.new("UICorner",btn).CornerRadius=UDim.new(0,7) btn.MouseButton1Click:Connect(cb)
+end
+local function addInput(parent,ph,cb)
+	local row=Instance.new("Frame",parent) row.Size=UDim2.new(0.95,0,0,32) row.BackgroundTransparency=1
+	local box=Instance.new("TextBox",row) box.Size=UDim2.new(0.68,0,1,0) box.BackgroundColor3=Color3.fromRGB(35,35,46) box.PlaceholderText=ph box.Text="" box.TextColor3=Color3.fromRGB(255,255,255) box.Font=Enum.Font.Gotham box.TextSize=11 Instance.new("UICorner",box).CornerRadius=UDim.new(0,7)
+	local btn=Instance.new("TextButton",row) btn.Size=UDim2.new(0.29,0,1,0) btn.Position=UDim2.new(0.71,0,0,0) btn.BackgroundColor3=Color3.fromRGB(0,150,255) btn.Text="Đặt" btn.TextColor3=Color3.fromRGB(255,255,255) btn.Font=Enum.Font.GothamBold btn.TextSize=11 Instance.new("UICorner",btn).CornerRadius=UDim.new(0,7)
+	btn.MouseButton1Click:Connect(function() local n=tonumber(box.Text) if n then cb(n) btn.Text="OK!" task.wait(0.6) btn.Text="Đặt" end end)
+end
+local function addPlayerSelector(parent,titleText,actionBtnText,isToggle,cb)
+	local c=Instance.new("Frame",parent) c.Size=UDim2.new(0.95,0,0,70) c.BackgroundColor3=Color3.fromRGB(32,32,44) Instance.new("UICorner",c).CornerRadius=UDim.new(0,8) addStroke(c,Color3.fromRGB(55,55,75),1)
+	local lbl=Instance.new("TextLabel",c) lbl.Size=UDim2.new(0.94,0,0,20) lbl.Position=UDim2.new(0.03,0,0,4) lbl.BackgroundTransparency=1 lbl.Text=titleText lbl.TextColor3=Color3.fromRGB(255,215,0) lbl.Font=Enum.Font.GothamBold lbl.TextSize=11 lbl.TextXAlignment=Enum.TextXAlignment.Left
+	local sel=nil
+	local sBtn=Instance.new("TextButton",c) sBtn.Size=UDim2.new(0.56,0,0,32) sBtn.Position=UDim2.new(0.03,0,0,28) sBtn.BackgroundColor3=Color3.fromRGB(45,45,60) sBtn.Text="Chọn người chơi ▼" sBtn.TextColor3=Color3.fromRGB(220,220,235) sBtn.Font=Enum.Font.GothamSemibold sBtn.TextSize=11 sBtn.ClipsDescendants=true Instance.new("UICorner",sBtn).CornerRadius=UDim.new(0,6)
+	local aBtn=Instance.new("TextButton",c) aBtn.Size=UDim2.new(0.36,0,0,32) aBtn.Position=UDim2.new(0.61,0,0,28) aBtn.BackgroundColor3=isToggle and Color3.fromRGB(200,60,60) or Color3.fromRGB(0,140,255) aBtn.Text=isToggle and (actionBtnText..": TẮT") or actionBtnText aBtn.TextColor3=Color3.fromRGB(255,255,255) aBtn.Font=Enum.Font.GothamBold aBtn.TextSize=11 Instance.new("UICorner",aBtn).CornerRadius=UDim.new(0,6)
+local drop=Instance.new("ScrollingFrame",c) drop.Size=UDim2.new(0.94,0,0,100) drop.Position=UDim2.new(0.03,0,0,64) drop.BackgroundColor3=Color3.fromRGB(22,22,30) drop.ScrollBarThickness=4 drop.AutomaticCanvasSize=Enum.AutomaticSize.Y drop.CanvasSize=UDim2.new(0,0,0,0) drop.Visible=false drop.ZIndex=10 Instance.new("UICorner",drop).CornerRadius=UDim.new(0,6)
+local dl=Instance.new("UIListLayout",drop) dl.Padding=UDim.new(0,3) dl.HorizontalAlignment=Enum.HorizontalAlignment.Center
+local open=false
+sBtn.MouseButton1Click:Connect(function()
+open=not open
+if open then
+for _,ch in pairs(drop:GetChildren()) do if ch:IsA("TextButton") then ch:Destroy() end end
+for _,plr in pairs(Players:GetPlayers()) do if plr~=player then local it=Instance.new("TextButton",drop) it.Size=UDim2.new(0.95,0,0,25) it.BackgroundColor3=Color3.fromRGB(38,38,50) it.Text=plr.DisplayName.." (@"..plr.Name..")" it.TextColor3=Color3.fromRGB(255,255,255) it.Font=Enum.Font.Gotham it.TextSize=11 it.ZIndex=11 Instance.new("UICorner",it).CornerRadius=UDim.new(0,5) it.MouseButton1Click:Connect(function() sel=plr sBtn.Text=plr.DisplayName.." ▼" open=false drop.Visible=false c.Size=UDim2.new(0.95,0,0,70) end) end end
+drop.Visible=true c.Size=UDim2.new(0.95,0,0,172)
+else drop.Visible=false c.Size=UDim2.new(0.95,0,0,70) end
+end)
+local tState=false
+aBtn.MouseButton1Click:Connect(function()
+if not sel or not sel.Parent then sBtn.Text="Chưa chọn! ▼" return end
+if isToggle then tState=not tState aBtn.Text=actionBtnText..(tState and ": BẬT" or ": TẮT") aBtn.BackgroundColor3=tState and Color3.fromRGB(60,180,75) or Color3.fromRGB(200,60,60) cb(sel,tState)
+else cb(sel) local old=aBtn.Text aBtn.Text="Xong!" task.wait(0.6) aBtn.Text=old end
+end)
+end
+local TabMove,FirstBtn=createTab("Di Chuyển","🚀") local TabCombat=createTab("Tương Tác","⚔️") local TabTroll=createTab("Troll VIP","😈") local TabVisual=createTab("Hiển Thị","👁️") local TabWorld=createTab("Bản Đồ","🌍") local TabFun=createTab("Vui Nhộn","🎭") local TabServer=createTab("Hệ Thống","⚙️")
+FirstBtn.BackgroundColor3=Color3.fromRGB(0,140,255) FirstBtn.TextColor3=Color3.fromRGB(255,255,255) TabMove.Visible=true
+local flying,flySpeed,bodyGyro,bodyVel=false,60,nil,nil
+addToggle(TabMove,"Fly Control (Bay tự do)",function(state)
+flying=state local char=player.Character local hrp=char and char:FindFirstChild("HumanoidRootPart") local hum=char and char:FindFirstChild("Humanoid") if not hrp or not hum then return end
+if flying then
+hum.PlatformStand=true bodyGyro=Instance.new("BodyGyro",hrp) bodyGyro.P=9e4 bodyGyro.MaxTorque=Vector3.new(9e9,9e9,9e9) bodyVel=Instance.new("BodyVelocity",hrp) bodyVel.MaxForce=Vector3.new(9e9,9e9,9e9)
+task.spawn(function()
+while flying and hrp and hum.Parent do
+local cam=Workspace.CurrentCamera local md=hum.MoveDirection bodyGyro.CFrame=cam.CFrame
+if md.Magnitude>0 then local cf=cam.CFrame.LookVector local cr=cam.CFrame.RightVector local ff=Vector3.new(cf.X,0,cf.Z).Unit local fr=Vector3.new(cr.X,0,cr.Z).Unit bodyVel.Velocity=(cfmd:Dot(ff)+crmd:Dot(fr))flySpeed else bodyVel.Velocity=Vector3.zero end
+RunService.RenderStepped:Wait()
+end
+if bodyGyro then bodyGyro:Destroy() end if bodyVel then bodyVel:Destroy() end if hum then hum.PlatformStand=false end
+end)
+end
+end)
+addInput(TabMove,"Tốc độ bay (Mặc định 60)",function(v) flySpeed=v end)
+local noclip=false addToggle(TabMove,"Noclip (Đi xuyên tường)",function(s) noclip=s end)
+RunService.Stepped:Connect(function() if noclip and player.Character then for _,p in pairs(player.Character:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide=false end end end end)
+addInput(TabMove,"Tốc độ chạy (WalkSpeed)",function(v) if player.Character and player.Character:FindFirstChild("Humanoid") then player.Character.Humanoid.WalkSpeed=v end end)
+addInput(TabMove,"Độ cao nhảy (JumpPower)",function(v) if player.Character and player.Character:FindFirstChild("Humanoid") then player.Character.Humanoid.UseJumpPower=true player.Character.Humanoid.JumpPower=v end end)
+local infJump=false addToggle(TabMove,"Infinite Jump (Nhảy vô hạn)",function(s) infJump=s end)
+UserInputService.JumpRequest:Connect(function() if infJump and player.Character and player.Character:FindFirstChildOfClass("Humanoid") then player.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping") end end)
+local clickTp=false addToggle(TabMove,"Ctrl + Click Dịch Chuyển",function(s) clickTp=s end)
+local mouse=player:GetMouse() mouse.Button1Down:Connect(function() if clickTp and UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) and player.Character and player.Character:FindFirstChild("HumanoidRootPart") and mouse.Hit then player.Character.HumanoidRootPart.CFrame=CFrame.new(mouse.Hit.p+Vector3.new(0,3,0)) end end)
+addInput(TabMove,"Trọng lực (Mặc định 196)",function(v) Workspace.Gravity=v end)
+local antiVoid=false addToggle(TabMove,"Anti-Void (Chống rơi vực)",function(s) antiVoid=s end)
+RunService.Heartbeat:Connect(function() if antiVoid and player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character.HumanoidRootPart.Position.Y<-100 then player.Character.HumanoidRootPart.CFrame=CFrame.new(player.Character.HumanoidRootPart.Position.X,150,player.Character.HumanoidRootPart.Position.Z) player.Character.HumanoidRootPart.Velocity=Vector3.zero end end)
+local spiderClimb=false addToggle(TabMove,"Spider Climb (Leo tường)",function(s) spiderClimb=s end)
+RunService.Heartbeat:Connect(function() if spiderClimb and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local hrp=player.Character.HumanoidRootPart if Workspace:Raycast(hrp.Position,hrp.CFrame.LookVector2.5) then hrp.Velocity=Vector3.new(hrp.Velocity.X,35,hrp.Velocity.Z) end end end)
+local qDash=false addToggle(TabMove,"Nhấn phím Q Lướt (Dash)",function(s) qDash=s end)
+UserInputService.InputBegan:Connect(function(i,gp) if not gp and qDash and i.KeyCode==Enum.KeyCode.Q and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then player.Character.HumanoidRootPart.CFrame+=player.Character.HumanoidRootPart.CFrame.LookVector25 end end)
+local cframeSpeed=false addToggle(TabMove,"CFrame Speed (Chạy siêu tốc)",function(s) cframeSpeed=s end)
+RunService.Heartbeat:Connect(function() if cframeSpeed and player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character:FindFirstChild("Humanoid") and player.Character.Humanoid.MoveDirection.Magnitude>0 then player.Character.HumanoidRootPart.CFrame+=player.Character.Humanoid.MoveDirection1.2 end end)
+local savedCFrame=nil addButton(TabMove,"Lưu Tọa Độ (Save Pos)",function() if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then savedCFrame=player.Character.HumanoidRootPart.CFrame end end)
+addButton(TabMove,"Quay Lại Tọa Độ (Load Pos)",function() if savedCFrame and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then player.Character.HumanoidRootPart.CFrame=savedCFrame end end)
+addPlayerSelector(TabCombat,"Teleport Người Chơi","Dịch Chuyển",false,function(t) if t.Character and t.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then player.Character.HumanoidRootPart.CFrame=t.Character.HumanoidRootPart.CFrameCFrame.new(0,0,3) end end)
+local frozenTargets,freezeConns={},{}
+local function applyFreeze(char,st) if not char then return end for _,p in pairs(char:GetDescendants()) do if p:IsA("BasePart") then p.Anchored=st if st then p.Velocity=Vector3.zero p.RotVelocity=Vector3.zero end end end end
+addPlayerSelector(TabCombat,"Freeze Người Chơi (Chống Reset)","Freeze",true,function(t,s)
+frozenTargets[t.UserId]=s if freezeConns[t.UserId] then freezeConns[t.UserId]:Disconnect() freezeConns[t.UserId]=nil end
+if s then if t.Character then applyFreeze(t.Character,true) end freezeConns[t.UserId]=t.CharacterAdded:Connect(function(nc) task.wait(0.15) if frozenTargets[t.UserId] then applyFreeze(nc,true) end end) else if t.Character then applyFreeze(t.Character,false) end end
+end)
+RunService.Heartbeat:Connect(function() for uid,isf in pairs(frozenTargets) do if isf then local tp=Players:GetPlayerByUserId(uid) if tp and tp.Character and tp.Character:FindFirstChild("HumanoidRootPart") then tp.Character.HumanoidRootPart.Anchored=true tp.Character.HumanoidRootPart.Velocity=Vector3.zero end end end end)
+addPlayerSelector(TabCombat,"Spectate (Soi Camera)","Spectate",true,function(t,s) if s and t.Character and t.Character:FindFirstChild("Humanoid") then Workspace.CurrentCamera.CameraSubject=t.Character.Humanoid elseif player.Character and player.Character:FindFirstChild("Humanoid") then Workspace.CurrentCamera.CameraSubject=player.Character.Humanoid end end)
+local orbitTarget,orbitAngle=nil,0 addPlayerSelector(TabCombat,"Orbit (Bay Xoay Quanh)","Orbit",true,function(t,s) orbitTarget=s and t or nil end)
+RunService.RenderStepped:Connect(function(dt) if orbitTarget and orbitTarget.Character and orbitTarget.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then orbitAngle+=dt6 local tp=orbitTarget.Character.HumanoidRootPart.Position player.Character.HumanoidRootPart.CFrame=CFrame.new(tp+Vector3.new(math.cos(orbitAngle)*6,1,math.sin(orbitAngle)6),tp) end end)
+local bringAll=false addToggle(TabCombat,"Bring All (Gom tất cả lại gần)",function(s) bringAll=s end)
+RunService.Heartbeat:Connect(function() if bringAll and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local cf=player.Character.HumanoidRootPart.CFrameCFrame.new(0,0,-5) for _,plr in pairs(Players:GetPlayers()) do if plr~=player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then plr.Character.HumanoidRootPart.CFrame=cf plr.Character.HumanoidRootPart.Velocity=Vector3.zero end end end end)
+addToggle(TabCombat,"Big Hitbox (Mở rộng vùng đánh)",function(s) for _,plr in pairs(Players:GetPlayers()) do if plr~=player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then local h=plr.Character.HumanoidRootPart h.Size=s and Vector3.new(12,12,12) or Vector3.new(2,2,1) h.Transparency=s and 0.6 or 1 h.CanCollide=false end end end)
+local aimLock=false addToggle(TabCombat,"AimLock (Khóa tâm đầu đối thủ)",function(s) aimLock=s end)
+RunService.RenderStepped:Connect(function() if aimLock and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local cl,d=nil,math.huge for _,plr in pairs(Players:GetPlayers()) do if plr~=player and plr.Character and plr.Character:FindFirstChild("Head") then local dist=(plr.Character.Head.Position-player.Character.HumanoidRootPart.Position).Magnitude if dist<d then d=dist cl=plr.Character.Head end end end if cl then Workspace.CurrentCamera.CFrame=CFrame.new(Workspace.CurrentCamera.CFrame.Position,cl.Position) end end end)
+local autoClick=false addToggle(TabCombat,"Auto Click (Tự động bấm)",function(s) autoClick=s task.spawn(function() local vu=game:GetService("VirtualUser") while autoClick do vu:ClickButton1(Vector2.new(500,500)) task.wait(0.08) end end) end)
+local instantPrompt=false addToggle(TabCombat,"Tương tác tức thì (No Hold)",function(s) instantPrompt=s end)
+game:GetService("ProximityPromptService").PromptButtonHoldBegan:Connect(function(p) if instantPrompt and fireproximityprompt then fireproximityprompt(p) end end)
+addButton(TabCombat,"Reset Nhân Vật Nhanh",function() if player.Character and player.Character:FindFirstChild("Humanoid") then player.Character.Humanoid.Health=0 end end)
+local followTarget=nil addPlayerSelector(TabTroll,"Bám Đuôi Liên Tục","Bám Đuôi",true,function(t,s) followTarget=s and t or nil end)
+RunService.Heartbeat:Connect(function() if followTarget and followTarget.Character and followTarget.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then player.Character.HumanoidRootPart.CFrame=followTarget.Character.HumanoidRootPart.CFrameCFrame.new(0,0,2) end end)
+local sitHeadTarget=nil addPlayerSelector(TabTroll,"Ngồi Lên Đầu Người Chơi","Ngồi Đầu",true,function(t,s) sitHeadTarget=s and t or nil if player.Character and player.Character:FindFirstChild("Humanoid") then player.Character.Humanoid.Sit=s end end)
+RunService.RenderStepped:Connect(function() if sitHeadTarget and sitHeadTarget.Character and sitHeadTarget.Character:FindFirstChild("Head") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then player.Character.HumanoidRootPart.CFrame=sitHeadTarget.Character.Head.CFrameCFrame.new(0,1.8,0) player.Character.HumanoidRootPart.Velocity=Vector3.zero end end)
+local flingTarget=nil addPlayerSelector(TabTroll,"Hất Văng Mục Tiêu (Touch Fling)","Hất Văng",true,function(t,s) flingTarget=s and t or nil end)
+RunService.Heartbeat:Connect(function() if flingTarget and flingTarget.Character and flingTarget.Character:FindFirstChild("HumanoidRootPart") and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local h=player.Character.HumanoidRootPart h.CFrame=flingTarget.Character.HumanoidRootPart.CFrame h.Velocity=Vector3.new(9999,9999,9999) h.RotVelocity=Vector3.new(9999,9999,9999) end end)
+local walkFling=false addToggle(TabTroll,"Walk Fling (Chạm Ai Người Đó Bay)",function(s) walkFling=s end)
+RunService.Heartbeat:Connect(function() if walkFling and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local h=player.Character.HumanoidRootPart local ov=h.Velocity h.Velocity=ov10000+Vector3.new(0,10000,0) RunService.RenderStepped:Wait() h.Velocity=ov end end)
+local spinning=false addToggle(TabTroll,"Spin Bot (Xoay lốc xoáy)",function(s) spinning=s task.spawn(function() while spinning do if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then player.Character.HumanoidRootPart.CFrame=CFrame.Angles(0,math.rad(35),0) end RunService.RenderStepped:Wait() end end) end)
+addToggle(TabVisual,"ESP Highlight (Soi xuyên tường)",function(s) for _,plr in pairs(Players:GetPlayers()) do if plr~=player and plr.Character then local hl=plr.Character:FindFirstChild("AnhZaiESP") if s and not hl then local n=Instance.new("Highlight",plr.Character) n.Name="AnhZaiESP" n.FillColor=Color3.fromRGB(255,60,60) elseif not s and hl then hl:Destroy() end end end end)
+addToggle(TabVisual,"FullBright (Sáng bản đồ)",function(s) if s then Lighting.Brightness=2.5 Lighting.ClockTime=14 Lighting.FogEnd=1e5 Lighting.GlobalShadows=false else Lighting.Brightness=1 Lighting.GlobalShadows=true end end)
+addToggle(TabVisual,"X-Ray (Nhìn xuyên tường)",function(s) for _,v in pairs(Workspace:GetDescendants()) do if v:IsA("BasePart") and not v:IsDescendantOf(player.Character) then v.LocalTransparencyModifier=s and 0.65 or 0 end end end)
+addInput(TabVisual,"Góc nhìn FOV (Mặc định 70)",function(v) Workspace.CurrentCamera.FieldOfView=v end)
+addButton(TabWorld,"Xóa Toàn Bộ Nước Biển",function() Workspace.Terrain:Clear() end)
+addButton(TabWorld,"Xóa Sương Mù (No Fog)",function() Lighting.FogEnd=9e9 for _,v in pairs(Lighting:GetChildren()) do if v:IsA("Atmosphere") then v:Destroy() end end end)
+addButton(TabWorld,"Biến Bản Đồ Thành Gạch Neon",function() for _,v in pairs(Workspace:GetDescendants()) do if v:IsA("BasePart") and not v:IsDescendantOf(player.Character) then v.Material=Enum.Material.Neon end end end)
+addButton(TabFun,"Mưa Gạch Trên Trời (Client)",function() task.spawn(function() if not player.Character or not player.Character:FindFirstChild("HumanoidRootPart") then return end local c=player.Character.HumanoidRootPart.Position for i=1,35 do local p=Instance.new("Part",Workspace) p.Size=Vector3.new(2,2,2) p.Position=c+Vector3.new(math.random(-35,35),50,math.random(-35,35)) p.BrickColor=BrickColor.Random() p.Material=Enum.Material.Neon game:GetService("Debris"):AddItem(p,6) task.wait(0.05) end end) end)
+addButton(TabFun,"Tạo Tường Bảo Vệ (Box Shield)",function() if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local cf=player.Character.HumanoidRootPart.CFrame local off={{Vector3.new(0,3,-6),Vector3.new(12,8,1)},{Vector3.new(0,3,6),Vector3.new(12,8,1)},{Vector3.new(-6,3,0),Vector3.new(1,8,12)},{Vector3.new(6,3,0),Vector3.new(1,8,12)}} for _,d in pairs(off) do local w=Instance.new("Part",Workspace) w.Size=d[2] w.CFrame=cfCFrame.new(d[1]) w.Anchored=true w.Material=Enum.Material.ForceField w.Color=Color3.fromRGB(0,170,255) game:GetService("Debris"):AddItem(w,15) end end end)
+addButton(TabFun,"Triệu Hồi Cầu Thang Lên Trời",function() if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then local sc=player.Character.HumanoidRootPart.CFrame for i=1,25 do local st=Instance.new("Part",Workspace) st.Size=Vector3.new(6,1,3) st.Anchored=true st.Material=Enum.Material.Neon st.BrickColor=BrickColor.Random() st.CFrame=scCFrame.new(0,i1.5-3,-i2.5) game:GetService("Debris"):AddItem(st,15) end end end)
+local statsOverlay=Instance.new("TextLabel",ScreenGui) statsOverlay.Size=UDim2.new(0,175,0,28) statsOverlay.Position=UDim2.new(0.5,-87,0,8) statsOverlay.BackgroundColor3=Color3.fromRGB(20,20,28) statsOverlay.TextColor3=Color3.fromRGB(80,255,120) statsOverlay.Font=Enum.Font.GothamBold statsOverlay.TextSize=12 statsOverlay.Visible=false Instance.new("UICorner",statsOverlay).CornerRadius=UDim.new(0,8)
+local showStats=false addToggle(TabServer,"Hiện Thanh FPS & Ping",function(s) showStats=s statsOverlay.Visible=s end)
+RunService.RenderStepped:Connect(function(dt) if showStats then statsOverlay.Text="FPS: "..math.floor(1/dt).." | Ping: "..math.floor(player:GetNetworkPing()*1000).."ms" end end)
+addButton(TabServer,"Bật Anti-AFK (Treo máy 24/7)",function() local vu=game:GetService("VirtualUser") player.Idled:Connect(function() vu:Button2Down(Vector2.new(0,0),Workspace.CurrentCamera.CFrame) task.wait(1) vu:Button2Up(Vector2.new(0,0),Workspace.CurrentCamera.CFrame) end) end)
+addButton(TabServer,"FPS Boost (Giảm lag)",function() for _,v in pairs(Workspace:GetDescendants()) do if v:IsA("BasePart") then v.Material=Enum.Material.SmoothPlastic elseif v:IsA("Decal") or v:IsA("Texture") or v:IsA("ParticleEmitter") then v:Destroy() end end end)
+addButton(TabServer,"Server Hop (Đổi Server)",function() local data=HttpService:JSONDecode(game:HttpGet("roblox.com"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100")) for _,srv in pairs(data.data) do if srv.playing<srv.maxPlayers and srv.id~=game.JobId then TeleportService:TeleportToPlaceInstance(game.PlaceId,srv.id,player) break end end end)
+addButton(TabServer,"🔄 Rejoin (Vào lại Server)",function() TeleportService:TeleportToPlaceInstance(game.PlaceId,game.JobId,player) end)
+addButton(TabServer,"Tắt & Xóa Script",function() ScreenGui:Destroy() end)
+SubmitBtn.MouseButton1Click:Connect(function() if KeyInput.Text==VALID_KEY then KeyFrame.Visible=false MainFrame.Visible=true else KeyStatus.Text="❌ Sai Key!" KeyInput.Text="" end end)
+local minimized=false MinBtn.MouseButton1Click:Connect(function() minimized=not minimized TabBar.Visible=not minimized ContentHolder.Visible=not minimized MainFrame.Size=minimized and UDim2.new(0,480,0,42) or UDim2.new(0,480,0,350) MinBtn.Text=minimized and "+" or "-" end)
